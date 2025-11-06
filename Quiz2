@@ -11,17 +11,34 @@ blueButton = Button(1)
 
 
 def main():
-    if redButton.is_pressed:
+    if redButton.is_pressed: #turns Red LED on if button is pressed
+        ledsOff()
         ledR.on()
-        ledsOff()
         
-    elif greenButton.is_pressed:
+        
+    elif greenButton.is_pressed: #turns Green LED on if button is pressed
+        ledsOff()
         ledG.on()
-        ledsOff()
         
-    elif blueButton.is_pressed:
-        ledB.on()
+        
+    elif blueButton.is_pressed: #turns Blue LED on if button is pressed
         ledsOff()
+        ledB.on()
+        
+    elif blueButton.is_pressed + redButton.is_pressed: #turns Blue and Red LEDs on if buttons are pressed
+        ledsOff()
+        ledB.on()
+        ledR.on()
+        
+    elif blueButton.is_pressed + greenButton.is_pressed: #turns Blue and Green LEDs on if buttons are pressed
+        ledsOff()
+        ledB.on()
+        ledG.on()
+        
+    elif greenButton.is_pressed + redButton.is_pressed: #turns Green and Red LEDs on if buttons are pressed
+        ledsOff()
+        ledG.on()
+        ledR.on()
         
 def ledsOff():
         #Turn off all LEDs.
