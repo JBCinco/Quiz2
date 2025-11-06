@@ -1,0 +1,33 @@
+from gpiozero import LED, Button
+from time import sleep
+
+# Define GPIO pins
+ledR = LED(23)
+ledG = LED(21)
+ledB = LED(24)
+redButton = Button(7)
+greenButton = Button(8)
+blueButton = Button(1)
+
+
+def main():
+    if redButton.is_pressed:
+        ledR.on()
+        ledsOff()
+        
+    elif greenButton.is_pressed:
+        ledG.on()
+        ledsOff()
+        
+    elif blueButton.is_pressed:
+        ledB.on()
+        ledsOff()
+        
+def ledsOff():
+        #Turn off all LEDs.
+        ledR.off()
+        ledG.off()
+        ledB.off()
+        
+while True:
+        main()
